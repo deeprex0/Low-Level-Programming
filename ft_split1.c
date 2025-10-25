@@ -1,6 +1,5 @@
 #include <stdlib.h>
 
-// Helper function to free all allocated memory in case of failure
 static void *free_all(char **arr, int size)
 {
     while (size-- > 0)
