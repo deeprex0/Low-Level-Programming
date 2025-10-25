@@ -40,5 +40,3 @@ In a world full of coders who seek the easiest path, this project brings you **c
    For different use cases such as **string manipulation**, **memory management**, and more.
 
 ---
-
-Would you like me to add a short **"📦 How to use / build"** section next (with a sample Makefile command and usage example)? It would make your README look complete and professional.
