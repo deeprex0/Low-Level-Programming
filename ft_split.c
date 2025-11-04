@@ -1,93 +1,103 @@
-#include <stdio.h>
-#include <stdlib.h>
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_split.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mdaibbar <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/23 16:53:37 by mdaibbar          #+#    #+#             */
+/*   Updated: 2025/10/29 17:39:25 by mdaibbar         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+#include "libft.h"
 
-static int w_counter(char *s, char c)
+static void	*free_all(char **arr, int size)
 {
-    int i;
-    int words;
-
-    i = 0;
-    words = 0;
-    while (s[i])
-    {
-        if(s[i] != c && (s[i + 1] == c || !s[i + 1]))
-            words++;
-        i++;
-    }
-    return (words);
-}
-static char **words_sizer(char **arr, char *s, char c)
-{
-    int i;
-    int taille;
-    int j;
-
-    i = 0;
-    j = 0;
-    while(s[i])
-    {
-        if (s[i] == c)
-            i++;
-        else
-        {
-            taille = 0;
-            while(s[i] != c && s[i])
-            {
-                taille++;
-                i++;
-            }
-            arr[j] = malloc(taille + 1);
-            arr[j][taille] = 0;
-            j++;
-        }
-    }
-    return (arr);   
+	while (size-- > 0)
+		free(arr[size]);
+	free(arr);
+	return (NULL);
 }
 
-static char **copy_coller(char **arr, char *s, char c)
+static int	w_counter(const char *s, char c)
 {
-    int i;
-    int j;
-    int k;
+	int	i;
+	int	words;
 
-    i = 0;
-    k = 0;
-    while (s[i])
-    {
-        if (s[i] != c )
-        {
-            j = 0;
-            while (s[i] != c && s[i])
-                arr[k][j++] = s[i++];
-            k++;
-            i--;
-        }
-        i++;
-    }
-    return (arr);
+	i = 0;
+	words = 0;
+	while (s[i])
+	{
+		if (s[i] != c && (s[i + 1] == c || !s[i + 1]))
+			words++;
+		i++;
+	}
+	return (words);
 }
 
-
-static char **ft_split(char *s, char c)
+static char	**words_sizer(char **arr, const char *s, char c)
 {
-    char **arr;
-    int words;
+	int	i;
+	int	j;
+	int	taille;
 
-    words = w_counter(s, c);
-    arr = malloc ((words + 1) * sizeof(char *));
-    if (!arr)
-        return (NULL);
-    arr[words] = NULL;
-    arr = words_sizer(arr, s, c);
-    arr = copy_coller(arr, s, c);
-    return (arr);
+	i = 0;
+	j = 0;
+	while (s[i])
+	{
+		if (s[i] == c)
+			i++;
+		else
+		{
+			taille = 0;
+			while (s[i] != c && s[i] && ++taille)
+				i++;
+			arr[j] = malloc(taille + 1);
+			if (!arr[j])
+				return (free_all(arr, j));
+			arr[j++][taille] = 0;
+		}
+	}
+	return (arr);
 }
-// #include <stdio.h>
-// int main()
-// {
-//     char *test = "Hello world";
-//     char **arr;
-//     arr = ft_split(test, ' ');
-//     printf("%\n", arr[3]);
-    
-// }
+
+static char	**copy_coller(char **arr, const char *s, char c)
+{
+	int	i;
+	int	j;
+	int	k;
+
+	i = 0;
+	k = 0;
+	while (s[i])
+	{
+		if (s[i] != c)
+		{
+			j = 0;
+			while (s[i] != c && s[i])
+				arr[k][j++] = s[i++];
+			k++;
+			i--;
+		}
+		i++;
+	}
+	return (arr);
+}
+
+char	**ft_split(char const *s, char c)
+{
+	char	**arr;
+	int		words;
+
+	if (!s)
+		return (NULL);
+	words = w_counter(s, c);
+	arr = malloc((words + 1) * sizeof(char *));
+	if (!arr)
+		return (NULL);
+	arr[words] = NULL;
+	if (!words_sizer(arr, s, c))
+		return (NULL);
+	arr = copy_coller(arr, s, c);
+	return (arr);
+}
