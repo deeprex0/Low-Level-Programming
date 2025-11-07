@@ -16,7 +16,7 @@
 # include <stdlib.h>
 # include <unistd.h>
 
-int		ft_atoi(const char *ptr);
+int		ft_atoi(char const *ptr);
 void	ft_bzero(void *s, size_t n);
 void	*ft_calloc(size_t nelem, size_t elsize);
 size_t	ft_strlen(const char *str);

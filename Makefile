@@ -11,8 +11,9 @@ SRC  = ft_atoi.c ft_bzero.c ft_calloc.c ft_isalnum.c \
 	ft_tolower.c
 
 OBJ  = $(SRC:.c=.o)         
-CFLAGS = -Wall -Wextra -Werror 
-AR   = ar r
+CFLAGS = -Wall -Wextra -Werror
+CC = cc
+AR   = ar rcs
 RM   = rm -f                
 
 all: $(NAME)
@@ -31,4 +32,4 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: clean
+.PHONY: clean fclean all re

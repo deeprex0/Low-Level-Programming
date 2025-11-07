@@ -18,10 +18,8 @@ char	*ft_strdup(const char *s)
 	size_t	len;
 	size_t	i;
 
-	len = 0;
-	while (s[len])
-		len++;
-	res = malloc(len + 1);
+	len = ft_strlen(s);
+	res = (char *)malloc(len + 1);
 	if (!res)
 		return (NULL);
 	i = 0;

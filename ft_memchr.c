@@ -15,10 +15,9 @@
 void	*ft_memchr(const void *s, int c, size_t n)
 {
 	size_t				i;
-	unsigned char		*temp;
+	const unsigned char	*temp = (unsigned char *)s;
 	unsigned char		new_c;
 
-	temp = (unsigned char *)s;
 	new_c = (unsigned char)c;
 	i = 0;
 	while (i < n)

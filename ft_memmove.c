@@ -14,29 +14,18 @@
 
 void	*ft_memmove(void *dest, const void *src, size_t n)
 {
-	size_t				i;
-	const unsigned char	*s;
+	const unsigned char	*s = (const unsigned char *)src;
 	unsigned char		*d;
 
 	d = (unsigned char *)dest;
-	s = (const unsigned char *)src;
+	if (d == s || !n)
+		return (dest);
 	if (d < s)
-	{
-		i = 0;
-		while (i < n)
-		{
-			d[i] = s[i];
-			i++;
-		}
-	}
+		ft_memcpy(d, s, n);
 	else
 	{
-		i = 0;
-		while (i < n)
-		{
-			d[n - 1 - i] = s[n - 1 - i];
-			i++;
-		}
+		while (n--)
+			d[n] = s[n];
 	}
 	return (dest);
 }

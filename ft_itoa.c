@@ -11,7 +11,7 @@
 /* ************************************************************************** */
 #include "libft.h"
 
-int	d_counter(int n)
+static int	d_counter(int n)
 {
 	int	counter;
 
@@ -28,9 +28,9 @@ int	d_counter(int n)
 	return (counter);
 }
 
-void	fill(char *arr, int n, int last_index)
+static void	fill(char *arr, int n, int last_index)
 {
-	long long	res;
+	long	res;
 
 	res = n;
 	if (n < 0)

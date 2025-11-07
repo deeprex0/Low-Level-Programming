@@ -11,7 +11,7 @@
 /* ************************************************************************** */
 #include "libft.h"
 
-static char	*skip_spc(char const *nptr, int *sign)
+static char	*skip_spc(const char *nptr, int *sign)
 {
 	while ((*nptr <= 13 && *nptr >= 9) || *nptr == ' ')
 		nptr++;
@@ -37,7 +37,7 @@ int	ft_atoi(const char *nptr)
 	{
 		res = nbr;
 		nbr = nbr * 10 + *nptr - 48;
-		if (nbr / 10 != res)
+		if ((nbr - (*nptr - 48)) / 10 != res)
 		{
 			if (sign == 1)
 				return (-1);

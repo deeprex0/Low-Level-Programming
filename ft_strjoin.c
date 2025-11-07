@@ -21,7 +21,7 @@ char	*ft_strjoin(char const *s1, char const *s2)
 		return (NULL);
 	ss1 = ft_strlen(s1);
 	ss2 = ft_strlen(s2);
-	res = malloc(ss1 + ss2 + 1);
+	res = (char *)malloc(ss1 + ss2 + 1);
 	if (!res)
 		return (NULL);
 	res[ss1 + ss2] = 0;
